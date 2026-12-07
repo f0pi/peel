@@ -1,0 +1,77 @@
+{"input": "encoding", "chain": [], "note": "plain word; Base32 fired before the score fix"}
+{"input": "evidence", "chain": [], "note": "plain word"}
+{"input": "printable", "chain": [], "note": "plain word"}
+{"input": "arbitrary", "chain": [], "note": "plain word; Base58 fired before the score fix"}
+{"input": "installs", "chain": [], "note": "plain word"}
+{"input": "internationalization", "chain": [], "note": "long plain word"}
+{"input": "Supercalifragilistic", "chain": [], "note": "capitalised long word"}
+{"input": "hello", "chain": [], "note": "short word"}
+{"input": "test", "chain": [], "note": "short word"}
+{"input": "cafe", "chain": [], "note": "valid hex"}
+{"input": "deadbeef", "chain": [], "note": "valid hex, base64 and base32 at once"}
+{"input": "facade", "chain": [], "note": "valid hex"}
+{"input": "accede", "chain": [], "note": "valid hex"}
+{"input": "abcdefgh", "chain": [], "note": "alphabet run"}
+{"input": "zzzzzzzzzzzzzzzz", "chain": [], "note": "repeated letter"}
+{"input": "getElementById", "chain": [], "note": "camelCase identifier"}
+{"input": "MyPassword123", "chain": [], "note": "mixed identifier"}
+{"input": "snake_case_variable_name", "chain": [], "note": "base64url alphabet"}
+{"input": "kebab-case-css-class", "chain": [], "note": "base64url alphabet"}
+{"input": "SCREAMING_CONSTANT", "chain": [], "note": "uppercase identifier"}
+{"input": "README", "chain": [], "note": "uppercase word, valid base32 alphabet"}
+{"input": "HELLOWORLD", "chain": [], "note": "uppercase run, valid base32 alphabet"}
+{"input": "00112233", "chain": [], "note": "digits"}
+{"input": "1234567890", "chain": [], "note": "unix timestamp, recognised not decoded"}
+{"input": "3.14159", "chain": [], "note": "number"}
+{"input": "550e8400-e29b-41d4-a716-446655440000", "chain": [], "note": "UUID"}
+{"input": "The quick brown fox jumps over the lazy dog.", "chain": [], "note": "pangram"}
+{"input": "The weather is nice today", "chain": [], "note": "sentence"}
+{"input": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "chain": [], "note": "latin filler"}
+{"input": "je suis content de te voir", "chain": [], "note": "french"}
+{"input": "Das ist ein Satz auf Deutsch.", "chain": [], "note": "german"}
+{"input": "Meet me at noon", "chain": [], "note": "short sentence"}
+{"input": "user@example.com", "chain": [], "note": "email"}
+{"input": "https://example.com/path/to/page", "chain": [], "note": "URL"}
+{"input": "https://x.com/?id=deadbeef&ref=ab", "chain": [], "note": "query string; QP fired before the certain fix"}
+{"input": "a=1&b=CAFE&c=2", "chain": [], "note": "query string"}
+{"input": "color=FF0000", "chain": [], "note": "config line; QP fired before the certain fix"}
+{"input": "width=20", "chain": [], "note": "config line, one =XX that decodes to a space"}
+{"input": "price is 50%AB off", "chain": [], "note": "stray percent"}
+{"input": "100% sure", "chain": [], "note": "percent sign"}
+{"input": "C:\\x64\\bin", "chain": [], "note": "windows path; \\x64 decodes (known false positive)"}
+{"input": "C:\\Users\\name\\Documents", "chain": [], "note": "windows path"}
+{"input": "/usr/local/bin/node", "chain": [], "note": "unix path; base64 alphabet"}
+{"input": "AT&T and Johnson & Johnson", "chain": [], "note": "ampersands, no entities"}
+{"input": "if (a && b) { return x; }", "chain": [], "note": "code"}
+{"input": "const x = await fetch(url);", "chain": [], "note": "code"}
+{"input": "SELECT * FROM users WHERE id = 1;", "chain": [], "note": "SQL"}
+{"input": "#ff8800", "chain": [], "note": "CSS colour"}
+{"input": "v1.2.3-beta+build.5", "chain": [], "note": "semver"}
+{"input": "2026-12-07T20:45:50Z", "chain": [], "note": "ISO date"}
+{"input": "{\"a\":1,\"b\":[true,null]}", "chain": [], "note": "JSON, recognised not decoded"}
+{"input": "<p>Hello <b>world</b></p>", "chain": [], "note": "HTML markup"}
+{"input": "Guvf vf n frperg zrffntr sebz gur grnz", "chain": ["ROT13"], "note": "ROT13 sentence"}
+{"input": "Zrrg zr ng abba", "chain": ["ROT13"], "note": "short ROT13 sentence (known miss: trigram list)"}
+{"input": "Nggnpx ng qnja", "chain": ["ROT13"], "note": "short ROT13 sentence (known miss: trigram list)"}
+{"input": "QXR0YWNrIGF0IGRhd24=", "chain": ["Base64"], "note": "base64 sentence"}
+{"input": "SGVsbG8", "chain": ["Base64"], "note": "unpadded base64"}
+{"input": "JBSWY3DPEBLW64TMMQ======", "chain": ["Base32"], "note": "base32"}
+{"input": "0x48656c6c6f", "chain": ["hex"], "note": "0x-prefixed hex"}
+{"input": "01001000 01101001", "chain": ["binary"], "note": "spaced binary"}
+{"input": "\\u0048\\u0069 there", "chain": ["Unicode escapes"], "note": "unicode escapes"}
+{"input": "caf=C3=A9 cr=C3=A8me", "chain": ["quoted-printable"], "note": "quoted-printable"}
+{"input": "caf%C3%A9%20au%20lait", "chain": ["URL encoding"], "note": "percent encoding"}
+{"input": "Tom &amp; Jerry &lt;3", "chain": ["HTML entities"], "note": "HTML entities"}
+{"input": "WlVFOVBRPT0=", "chain": ["Base64", "Base64", "Base64"], "note": "triple base64 of x (known miss: 1-char payload)"}
+{"input": "H4sIAAAAAAAC/6tWykvMTVWyUlAqS8wpTVWqBQAylVXcEQAAAA==", "chain": ["Base64", "gzip"], "note": "README example"}
+{"input": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", "chain": [], "note": "long latin, Vigenère bait"}
+{"input": "El veloz murciélago hindú comía feliz cardillo y kiwi mientras la cigüeña tocaba el saxofón detrás del palenque de paja.", "chain": [], "note": "long spanish"}
+{"input": "Falsches Üben von Xylophonmusik quält jeden größeren Zwerg, besonders wenn er am Abend müde nach Hause kommt.", "chain": [], "note": "long german"}
+{"input": "Portez ce vieux whisky au juge blond qui fume, puis rentrez chez vous avant que la nuit ne tombe sur la ville.", "chain": [], "note": "long french"}
+{"input": "function render(items) { return items.map((item) => item.name).filter(Boolean).join(', '); }", "chain": [], "note": "long code"}
+{"input": "xkcd qwpz vbnm trlk fjdh gsla pqow ieur ytzx mcnv bqpw lkjd hgfs aqzw sxed crfv tgby hnuj mikl", "chain": [], "note": "random letter groups"}
+{"input": "Rhythms myths crypts lynx gypsy nymphs fly by, shy sly spry dryly; why try?", "chain": [], "note": "English without common vowels"}
+{"input": "gqFhAaFiomhp", "chain": ["Base64"], "note": "MessagePack under base64"}
+{"input": "a2616101616282010" , "chain": [], "note": "odd-length hex-ish, not CBOR"}
+{"input": "a26161016162820102", "chain": ["hex"], "note": "CBOR under hex"}
+{"input": "CJYBEgVoZWxsbw==", "chain": ["Base64"], "note": "protobuf under base64"}

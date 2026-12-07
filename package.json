@@ -1,0 +1,58 @@
+{
+  "name": "peel-cli",
+  "version": "0.2.0",
+  "description": "Peel any encoded string back to its source, one layer at a time, and explain every step.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "peel": "./bin/peel.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "base32",
+    "base64",
+    "cli",
+    "ctf",
+    "cyberchef",
+    "decode",
+    "decoder",
+    "forensics",
+    "gzip",
+    "hex",
+    "jwt",
+    "jwt-decode",
+    "vigenere",
+    "x509",
+    "xor"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bundle": "esbuild src/cli/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=build/peel.cjs --log-level=warning",
+    "build:bin": "npm run bundle && node --build-sea sea-config.json",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

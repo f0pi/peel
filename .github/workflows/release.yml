@@ -1,0 +1,88 @@
+name: Release
+
+# Push a tag like v0.2.0 to publish to npm (with provenance) and attach
+# standalone executables for Linux, macOS and Windows to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write # npm provenance: proves the package was built from this repo
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  binaries:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: peel-linux-x64
+          - os: macos-latest
+            name: peel-macos-arm64
+          - os: windows-latest
+            name: peel-windows-x64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # --build-sea needs Node 25.5 or newer
+          cache: npm
+      - run: npm ci
+      - run: npm run build:bin
+      - name: Ad-hoc sign (macOS refuses to run an unsigned modified binary)
+        if: runner.os == 'macOS'
+        run: codesign --sign - build/peel
+      - name: Name and smoke-test
+        shell: bash
+        run: |
+          mv build/peel "build/${{ matrix.name }}"
+          "./build/${{ matrix.name }}" "SGVsbG8sIHdvcmxkIQ==" | grep -q "Hello, world!"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: build/${{ matrix.name }}
+
+  release:
+    needs: [npm, binaries]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" out/* --repo "${{ github.repository }}" --generate-notes

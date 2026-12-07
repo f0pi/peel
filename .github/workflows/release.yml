@@ -1,14 +1,12 @@
 name: Release
 
-# Push a tag like v0.2.0 to publish to npm (with provenance) and attach
-# standalone executables for Linux, macOS and Windows to a GitHub release.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: write
-  id-token: write # npm provenance: proves the package was built from this repo
+  id-token: write
 
 jobs:
   test:
@@ -55,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 26 # --build-sea needs Node 25.5 or newer
+          node-version: 26
           cache: npm
       - run: npm ci
       - run: npm run build:bin

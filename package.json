@@ -4,6 +4,14 @@
   "description": "Peel any encoded string back to its source, one layer at a time, and explain every step.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/f0pi/peel.git"
+  },
+  "homepage": "https://github.com/f0pi/peel#readme",
+  "bugs": {
+    "url": "https://github.com/f0pi/peel/issues"
+  },
   "bin": {
     "peel": "./bin/peel.js"
   },
